@@ -1,3 +1,5 @@
+import { renewToken } from './auth.js';
+import { GITHUB_CLIENT_ID } from './config.js';
 import { GitHub } from './github.js';
 import { commitMessage, indexEntry, rootReadme, solutionFiles } from './paths.js';
 
@@ -6,6 +8,8 @@ const MAX_CODE = 200_000;
 // Bump when the files written per problem change, so a re-sync rewrites older problems once.
 const FORMAT = 1;
 let flushing = null;
+let renewing = null;
+const RENEW_EARLY = 5 * 60 * 1000;
 let remoteIndexMerged = false;
 
 const get = keys => chrome.storage.local.get(keys);
@@ -47,8 +51,23 @@ async function enqueue(items, tabId) {
   return added;
 }
 
+// A refresh token is single-use, so only one renewal may run at a time.
+function freshConfig(force = false) {
+  if (!renewing) {
+    renewing = (async () => {
+      const { config: c } = await get('config');
+      if (c?.auth !== 'oauth' || !c.refreshToken) return c;
+      if (!force && (!c.expiresAt || c.expiresAt - Date.now() > RENEW_EARLY)) return c;
+      const next = { ...c, ...(await renewToken(GITHUB_CLIENT_ID, c.refreshToken)) };
+      await set({ config: next });
+      return next;
+    })().finally(() => { renewing = null; });
+  }
+  return renewing;
+}
+
 async function config() {
-  const { config: c } = await get('config');
+  const c = await freshConfig();
   if (!c?.token || !c?.owner || !c?.repo) throw new Error('Sign in with GitHub and choose a repository in GreenTick settings.');
   return new GitHub(c);
 }
@@ -101,9 +120,21 @@ async function flushOnce() {
   }
 }
 
+// GitHub can reject a token before its stated expiry; renew once and try again.
+async function flushRenewing() {
+  try {
+    await flushOnce();
+  } catch (e) {
+    const { config: c } = await get('config');
+    if (e.status !== 401 || c?.auth !== 'oauth' || !c.refreshToken) throw e;
+    await freshConfig(true);
+    await flushOnce();
+  }
+}
+
 function flush() {
   if (!flushing) {
-    flushing = flushOnce()
+    flushing = flushRenewing()
       .catch(async e => {
         await set({ lastError: { message: e.message, at: new Date().toISOString() } });
         const { queue = [] } = await get('queue');

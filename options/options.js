@@ -90,11 +90,11 @@ $('signIn').addEventListener('click', async () => {
     $('device').hidden = false;
     $('signIn').hidden = true;
     abort = new AbortController();
-    const token = await pollForToken(GITHUB_CLIENT_ID, device, abort.signal);
-    const login = await new GitHub({ token }).login();
+    const tokens = await pollForToken(GITHUB_CLIENT_ID, device, abort.signal);
+    const login = await new GitHub({ token: tokens.token }).login();
     const old = await load();
     const keep = old.owner === login && old.repo ? { repo: old.repo, branch: old.branch || 'main' } : { repo: '', branch: 'main' };
-    await save({ auth: 'oauth', token, login, owner: login, ...keep });
+    await save({ auth: 'oauth', ...tokens, login, owner: login, ...keep });
     say(keep.repo ? `Signed in as @${login}. Still syncing to ${login}/${keep.repo}.` : `Signed in as @${login}. Now choose your solutions repository.`);
   } catch (e) {
     say(e.message);

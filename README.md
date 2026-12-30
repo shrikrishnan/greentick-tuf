@@ -4,6 +4,8 @@ A browser extension (Chrome / Edge, Manifest V3) that pushes your **accepted [ta
 
 GreenTick is a personal project. It is not made by or affiliated with takeUforward.
 
+**Website:** <https://greentick.shrikrishnan.me> · **Demo video (46 s):** <https://youtu.be/fqrfPRkv_TM> · Also available for [Scaler Academy](https://github.com/shrikrishnan/greentick-scaler).
+
 ## Quick start
 
 1. Download `greentick-takeuforward-*.zip` from the [latest release](https://github.com/shrikrishnan/greentick-tuf/releases/latest) and unzip it.

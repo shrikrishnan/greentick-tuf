@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GreenTick for takeUforward",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sync your accepted takeUforward solutions to a GitHub repository.",
   "homepage_url": "https://github.com/shrikrishnan/greentick-tuf",
   "icons": {

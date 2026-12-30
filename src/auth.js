@@ -2,15 +2,36 @@
 const DEVICE_CODE_URL = 'https://github.com/login/device/code';
 const TOKEN_URL = 'https://github.com/login/oauth/access_token';
 
-async function post(url, params) {
+async function post(url, params, failure = 'Could not start GitHub sign-in') {
   const r = await fetch(url, {
     method: 'POST',
     cache: 'no-store',
     headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(params),
   });
-  if (!r.ok) throw new Error(`Could not start GitHub sign-in (${r.status}). Try again in a minute.`);
+  if (!r.ok) throw new Error(`${failure} (${r.status}). Try again in a minute.`);
   return r.json();
+}
+
+// Apps with token expiration send an 8-hour token plus a 6-month refresh token; others send a token that does not expire.
+export function tokenFields(t, now = Date.now()) {
+  return {
+    token: t.access_token,
+    refreshToken: t.refresh_token || null,
+    expiresAt: t.expires_in ? now + t.expires_in * 1000 : null,
+    refreshExpiresAt: t.refresh_token_expires_in ? now + t.refresh_token_expires_in * 1000 : null,
+  };
+}
+
+// No client secret: GitHub accepts that for tokens that came from the device flow. A refresh token works only once.
+export async function renewToken(clientId, refreshToken) {
+  const t = await post(TOKEN_URL, { client_id: clientId, grant_type: 'refresh_token', refresh_token: refreshToken }, 'Could not renew the GitHub sign-in');
+  if (!t.access_token) {
+    const e = new Error('Your GitHub sign-in expired. Sign in again in GreenTick settings.');
+    e.status = 401;
+    throw e;
+  }
+  return tokenFields(t);
 }
 
 export async function startDeviceFlow(clientId, scope) {
@@ -30,7 +51,7 @@ export async function pollForToken(clientId, device, signal) {
       device_code: device.device_code,
       grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
     });
-    if (t.access_token) return t.access_token;
+    if (t.access_token) return tokenFields(t);
     if (t.error === 'authorization_pending') continue;
     if (t.error === 'slow_down') {
       interval = (t.interval || interval / 1000 + 5) * 1000;

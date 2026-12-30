@@ -1,4 +1,4 @@
-"""Render the TUFHub mark: a check whose long stroke becomes an upload arrow.
+"""Render the GreenTick mark: a check whose long stroke becomes an upload arrow.
 
 Writes icons/logo.svg and icons/icon-{16,32,48,128}.png from one geometry. Needs Pillow.
 """
@@ -20,7 +20,7 @@ OUT = Path(__file__).resolve().parent.parent / "icons"
 
 def svg():
     pts = lambda ps: " ".join(f"{x},{y}" for x, y in ps)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {GRID} {GRID}" role="img" aria-label="TUFHub">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {GRID} {GRID}" role="img" aria-label="GreenTick">
   <rect width="{GRID}" height="{GRID}" rx="{RADIUS}" fill="{ACCENT}"/>
   <g fill="none" stroke="{INK}" stroke-width="{STROKE}" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="{pts(CHECK)}"/>

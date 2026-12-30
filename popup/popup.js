@@ -63,7 +63,7 @@ async function toTab(type) {
   } catch (e) {
     if (!/Receiving end does not exist|Could not establish connection/i.test(e.message)) throw e;
     const r = await chrome.runtime.sendMessage({ type: 'inject', tabId: tab.id });
-    if (!r?.ok) throw new Error(r?.error || 'Could not start TUFHub in this tab.');
+    if (!r?.ok) throw new Error(r?.error || 'Could not start GreenTick in this tab.');
     return chrome.tabs.sendMessage(tab.id, { type });
   }
 }

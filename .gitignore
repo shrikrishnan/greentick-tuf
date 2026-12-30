@@ -1,5 +1,7 @@
 node_modules/
 __pycache__/
+# Local demo pages with fake data, used only for screenshots
+preview/
 # AI agent skills installed locally
 .agents/
 .claude/

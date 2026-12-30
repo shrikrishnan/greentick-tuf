@@ -13,7 +13,7 @@
     let params;
     try { params = new URL(url, location.href).searchParams; } catch { return; }
     window.postMessage({
-      source: 'tufhub',
+      source: 'greentick',
       type: 'verdict',
       status: String(d.status || ''),
       submissionId: params.get('submission_id') || d.submission_id || null,

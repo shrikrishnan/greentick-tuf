@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
   <script src="../src/theme-boot.js"></script>
-  <title>TUFHub settings</title>
+  <title>GreenTick for takeUforward settings</title>
   <link rel="stylesheet" href="../ui.css">
 </head>
 <body class="options">
 <main>
   <header class="page-head">
-    <h1 class="brand"><img src="../icons/logo.svg" alt="" width="32" height="32"><span><span translate="no">TUFHub</span> settings</span></h1>
+    <h1 class="brand"><img src="../icons/logo.svg" alt="" width="32" height="32"><span><span translate="no">GreenTick</span> settings</span></h1>
     <p id="status" class="muted">Saves your accepted takeUforward solutions to a GitHub repository.</p>
   </header>
 
   <section class="setting" id="oauth" aria-labelledby="accountTitle">
     <div>
       <h2 id="accountTitle">GitHub account</h2>
-      <p class="muted">TUFHub uses this account to write to your solutions repository.</p>
+      <p class="muted">GreenTick uses this account to write to your solutions repository.</p>
     </div>
     <div>
       <div id="signedOut">
@@ -45,7 +45,7 @@
         <dialog id="signOutDialog" aria-labelledby="signOutTitle">
           <form method="dialog">
             <h2 id="signOutTitle">Sign out of GitHub?</h2>
-            <p>TUFHub stops syncing until you sign in again. Your repository and the solutions already on GitHub stay as they are.</p>
+            <p>GreenTick stops syncing until you sign in again. Your repository and the solutions already on GitHub stay as they are.</p>
             <div class="actions row">
               <button value="confirm" class="danger">Sign out</button>
               <button value="cancel" class="secondary" autofocus>Cancel</button>
@@ -72,7 +72,7 @@
       </div>
       <form id="repoForm">
         <label for="repoName">Repository name<input id="repoName" name="repoName" required value="tuf-solutions" placeholder="tuf-solutions…" pattern="[A-Za-z0-9_.\-]+" title="Letters, numbers, dot, dash and underscore only." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
-        <label class="check" for="private"><input id="private" name="private" type="checkbox"> Make it private if TUFHub creates it</label>
+        <label class="check" for="private"><input id="private" name="private" type="checkbox"> Make it private if GreenTick creates it</label>
         <div class="actions row">
           <button type="submit">Create or connect</button>
           <button id="cancelRepo" type="button" class="secondary" hidden>Cancel</button>
@@ -98,7 +98,7 @@
     <summary>Use a personal access token instead</summary>
     <p class="muted">Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained personal access token</a>
       with access to <strong>only</strong> your solutions repository and <strong>Contents: Read and write</strong>.
-      This gives TUFHub the least access.</p>
+      This gives GreenTick the least access.</p>
     <form id="patForm">
       <label for="token">GitHub token<input id="token" name="token" type="password" autocomplete="off" required placeholder="github_pat_11A…"></label>
       <div class="fields">

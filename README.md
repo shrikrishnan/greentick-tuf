@@ -1,8 +1,8 @@
-# TUFHub
+# GreenTick for takeUforward
 
 A browser extension (Chrome / Edge, Manifest V3) that pushes your **accepted [takeUforward](https://takeuforward.org) solutions** to a GitHub repository.
 
-TUFHub is a personal project. It is not made by or affiliated with takeUforward.
+GreenTick is a personal project. It is not made by or affiliated with takeUforward.
 
 ## What it does
 

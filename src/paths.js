@@ -153,7 +153,7 @@ export function rootReadme(index, projectUrl) {
   const lines = [
     '# takeUforward solutions',
     '',
-    `Accepted solutions synced by ${projectUrl ? `[TUFHub](${projectUrl})` : 'TUFHub'}. **${entries.length} problems.**`,
+    `Accepted solutions synced by ${projectUrl ? `[GreenTick for takeUforward](${projectUrl})` : 'GreenTick for takeUforward'}. **${entries.length} problems.**`,
     '',
     `Difficulty: ${difficulties.map(([k, n]) => `${k} ${n}`).join(' · ')}  `,
     `Topics: ${countBy(entries.flatMap(e => e.topics || [])).map(([k, n]) => `${k} ${n}`).join(' · ')}  `,

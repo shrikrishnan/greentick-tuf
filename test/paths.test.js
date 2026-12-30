@@ -83,7 +83,7 @@ test('root README groups by type, sorts by number and escapes pipes', () => {
     37: indexEntry(item),
     561: indexEntry({ ...item, key: '561', problemId: 561, slug: 'a-b', title: 'A | B', number: 265, difficulty: 'Core' }),
   };
-  const md = rootReadme(index, 'https://github.com/shrikrishnan/tuf-hub');
+  const md = rootReadme(index, 'https://github.com/shrikrishnan/greentick-tuf');
   assert.match(md, /\*\*2 problems\.\*\*/);
   assert.match(md, /Difficulty: Basic 1 · Core 1/);
   assert.match(md, /## DSA/);

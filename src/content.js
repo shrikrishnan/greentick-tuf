@@ -147,18 +147,18 @@
       }
       if (!item || item.submissionId !== submissionId) return;
       const r = await send({ type: 'enqueue', items: [item] });
-      if (!r?.ok) toast(`TUFHub: ${r?.error || 'not synced'}`, false);
-      else if (r.queued) toast('TUFHub: accepted, syncing to GitHub…');
+      if (!r?.ok) toast(`GreenTick: ${r?.error || 'not synced'}`, false);
+      else if (r.queued) toast('GreenTick: accepted, syncing to GitHub…');
     } catch (e) {
       handled.delete(key);
-      if (!(e instanceof Stale)) toast(`TUFHub: ${e.message}`, false);
+      if (!(e instanceof Stale)) toast(`GreenTick: ${e.message}`, false);
     }
   }
 
   window.addEventListener('message', e => {
     if (e.source !== window || e.origin !== location.origin || !alive()) return;
     const d = e.data;
-    if (d?.source !== 'tufhub' || d.type !== 'verdict') return;
+    if (d?.source !== 'greentick' || d.type !== 'verdict') return;
     if (!SLUG.test(d.slug || '') || !SUBMISSION_ID.test(d.submissionId || '')) return;
     if (String(d.status).toLowerCase() !== 'accepted') return;
     onVerdict(d);
@@ -188,9 +188,9 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (msg?.type === 'synced') {
-      toast(`TUFHub: "${msg.title}" pushed to GitHub`);
+      toast(`GreenTick: "${msg.title}" pushed to GitHub`);
     } else if (msg?.type === 'sync-error') {
-      toast(`TUFHub: ${msg.error}`, false);
+      toast(`GreenTick: ${msg.error}`, false);
     } else if (msg?.type === 'sync-current') {
       syncCurrent().then(r => reply({ ok: true, ...r }), e => reply({ ok: false, error: e.message }));
       return true;

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script src="../src/theme-boot.js"></script>
+  <title>TUFHub settings</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="options">
+<main>
+  <header class="page-head">
+    <h1 class="brand"><img src="../icons/logo.svg" alt="" width="32" height="32"><span><span translate="no">TUFHub</span> settings</span></h1>
+    <p id="status" class="muted">Saves your accepted takeUforward solutions to a GitHub repository.</p>
+  </header>
+
+  <section class="setting" id="oauth" aria-labelledby="accountTitle">
+    <div>
+      <h2 id="accountTitle">GitHub account</h2>
+      <p class="muted">TUFHub uses this account to write to your solutions repository.</p>
+    </div>
+    <div>
+      <div id="signedOut">
+        <button id="signIn" type="button">Sign in with GitHub</button>
+        <div id="device" class="box" hidden>
+          <p>Enter this code on GitHub:</p>
+          <p class="code" id="userCode" translate="no"></p>
+          <div class="actions row">
+            <button id="openGitHub" type="button">Copy code and open GitHub</button>
+            <button id="cancel" type="button" class="secondary">Cancel</button>
+          </div>
+          <p class="muted" id="deviceHint" role="status">Waiting for you to approve on GitHub…</p>
+        </div>
+      </div>
+      <div id="signedIn" hidden>
+        <div class="identity">
+          <img id="avatar" alt="" width="40" height="40">
+          <div>
+            <strong id="login" translate="no"></strong>
+            <span class="muted small">Signed in with GitHub</span>
+          </div>
+          <button id="signOut" type="button" class="secondary">Sign out</button>
+        </div>
+        <p class="small"><a id="revoke" href="https://github.com/settings/applications" target="_blank" rel="noopener">Revoke access on GitHub</a></p>
+        <dialog id="signOutDialog" aria-labelledby="signOutTitle">
+          <form method="dialog">
+            <h2 id="signOutTitle">Sign out of GitHub?</h2>
+            <p>TUFHub stops syncing until you sign in again. Your repository and the solutions already on GitHub stay as they are.</p>
+            <div class="actions row">
+              <button value="confirm" class="danger">Sign out</button>
+              <button value="cancel" class="secondary" autofocus>Cancel</button>
+            </div>
+          </form>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section class="setting" id="repoSection" aria-labelledby="repoTitle" hidden>
+    <div>
+      <h2 id="repoTitle">Repository</h2>
+      <p class="muted">Where your solutions are saved. A public repository works as a portfolio.</p>
+    </div>
+    <div>
+      <div id="repoView" class="identity" hidden>
+        <svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 19.5zm0 0A2.5 2.5 0 0 0 6.5 22H19v-4"/></svg>
+        <div>
+          <a id="repoLink" href="#" target="_blank" rel="noopener" translate="no"></a>
+          <span class="muted small" id="repoMeta"></span>
+        </div>
+        <button id="changeRepo" type="button" class="secondary">Change</button>
+      </div>
+      <form id="repoForm">
+        <label for="repoName">Repository name<input id="repoName" name="repoName" required value="tuf-solutions" placeholder="tuf-solutions…" pattern="[A-Za-z0-9_.\-]+" title="Letters, numbers, dot, dash and underscore only." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label class="check" for="private"><input id="private" name="private" type="checkbox"> Make it private if TUFHub creates it</label>
+        <div class="actions row">
+          <button type="submit">Create or connect</button>
+          <button id="cancelRepo" type="button" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="setting" aria-labelledby="themeTitle">
+    <div>
+      <h2 id="themeTitle">Appearance</h2>
+      <p class="muted">Applies to this page and the toolbar popup.</p>
+    </div>
+    <fieldset class="choices">
+      <legend class="visually-hidden">Theme</legend>
+      <label class="check" for="themeSystem"><input id="themeSystem" name="theme" type="radio" value="light dark" checked> <span>System <span class="muted" id="systemNow"></span></span></label>
+      <label class="check" for="themeLight"><input id="themeLight" name="theme" type="radio" value="light"> Light</label>
+      <label class="check" for="themeDark"><input id="themeDark" name="theme" type="radio" value="dark"> Dark</label>
+    </fieldset>
+  </section>
+
+  <details id="advanced">
+    <summary>Use a personal access token instead</summary>
+    <p class="muted">Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained personal access token</a>
+      with access to <strong>only</strong> your solutions repository and <strong>Contents: Read and write</strong>.
+      This gives TUFHub the least access.</p>
+    <form id="patForm">
+      <label for="token">GitHub token<input id="token" name="token" type="password" autocomplete="off" required placeholder="github_pat_11A…"></label>
+      <div class="fields">
+        <label for="owner">Owner<input id="owner" name="owner" required placeholder="octocat…" pattern="[A-Za-z0-9_.\-]+" title="Your GitHub username." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label for="repo">Repository<input id="repo" name="repo" required placeholder="tuf-solutions…" pattern="[A-Za-z0-9_.\-]+" title="Letters, numbers, dot, dash and underscore only." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label for="branch">Branch<input id="branch" name="branch" required value="main" pattern="[A-Za-z0-9_.\/\-]+" title="Letters, numbers, dot, slash, dash and underscore only." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      </div>
+      <div class="actions row"><button type="submit" class="secondary">Save and test token</button></div>
+    </form>
+  </details>
+
+  <p class="muted small foot">Your token stays in this browser profile and is sent only to GitHub.</p>
+  <p id="result" class="toast" role="status"></p>
+</main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

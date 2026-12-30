@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script src="../src/theme-boot.js"></script>
+  <title>TUFHub</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="popup">
+<main>
+  <header class="head">
+    <h1 class="brand"><img src="../icons/logo.svg" alt="" width="22" height="22"><span translate="no">TUFHub</span></h1>
+    <a class="icon-link" href="../options/options.html" target="_blank" aria-label="Settings">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </a>
+  </header>
+  <p class="repo" id="repoLine">Not connected to GitHub.</p>
+
+  <div id="connected" hidden>
+    <dl class="figures">
+      <div><dt>synced</dt><dd id="synced">0</dd></div>
+      <div><dt>waiting</dt><dd id="queued">0</dd></div>
+    </dl>
+    <p class="muted" id="lastSync">Nothing synced yet.</p>
+    <p id="error" class="error" role="status" hidden></p>
+    <div class="actions" id="retryRow" hidden><button id="retry" type="button" class="secondary">Retry</button></div>
+
+    <div id="onSite" class="actions" hidden>
+      <button id="syncCurrent" type="button">Sync this problem</button>
+    </div>
+    <div id="offSite" hidden>
+      <p class="muted">Open a problem on takeUforward, then come back here to sync it. Accepted submissions sync by themselves.</p>
+      <div class="actions"><a class="button" href="https://takeuforward.org/practice/dsa" target="_blank" rel="noopener">Open takeUforward</a></div>
+    </div>
+  </div>
+
+  <div id="disconnected" hidden>
+    <p class="muted">Sign in once and every accepted solution is saved to a repository on your GitHub account.</p>
+    <div class="actions"><a class="button" href="../options/options.html" target="_blank">Connect GitHub</a></div>
+  </div>
+
+  <p id="message" class="muted" role="status"></p>
+</main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TUFHub">
+  <rect width="128" height="128" rx="28" fill="#1f2328"/>
+  <g fill="none" stroke="#3fb950" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="30,71 48,89 98,39"/>
+    <polyline points="72,39 98,39 98,65"/>
+  </g>
+</svg>

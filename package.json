@@ -1,0 +1,11 @@
+{
+  "name": "tuf-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that syncs accepted takeUforward solutions to GitHub.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -1,6 +1,8 @@
 // Isolated-world content script: reads takeUforward's API with your session and hands accepted
 // solutions to the service worker. Code is always re-read from the server, never taken from page messages.
 (() => {
+  // A copy left in the page after the extension was reloaded has no runtime; the new copy takes over.
+  if (!globalThis.chrome?.runtime?.id) return;
   // The service worker re-injects this file after an update; skip if a live copy already runs here.
   if (globalThis.__tufHubAlive?.()) return;
   const alive = () => Boolean(globalThis.chrome?.runtime?.id) && globalThis.__tufHubAlive === alive;
@@ -186,7 +188,7 @@
     return { queued: r.queued, title: item.title };
   }
 
-  chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+  chrome.runtime.onMessage?.addListener((msg, _sender, reply) => {
     if (msg?.type === 'synced') {
       toast(`GreenTick: "${msg.title}" pushed to GitHub`);
     } else if (msg?.type === 'sync-error') {

@@ -4,6 +4,13 @@ A browser extension (Chrome / Edge, Manifest V3) that pushes your **accepted [ta
 
 GreenTick is a personal project. It is not made by or affiliated with takeUforward.
 
+## Quick start
+
+1. Download `greentick-takeuforward-*.zip` from the [latest release](https://github.com/shrikrishnan/greentick-tuf/releases/latest) and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
+3. Click the GreenTick icon → settings → **Sign in with GitHub**, approve the code on GitHub, then **Create or connect** your repository.
+4. Solve and submit on takeUforward. Every *Accepted* solution lands in your repository.
+
 ## What it does
 
 - **Live sync:** when you click **Submit** on a takeUforward problem and the verdict is *Accepted*, the solution is committed to your repository automatically.
